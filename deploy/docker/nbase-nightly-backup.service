@@ -1,0 +1,16 @@
+[Unit]
+Description=nBase encrypted nightly R2 backup
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/nbase/nightly-backup.py
+TimeoutStartSec=90min
+UMask=0077
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+StandardOutput=journal
+StandardError=journal

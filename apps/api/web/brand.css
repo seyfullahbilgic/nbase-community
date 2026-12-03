@@ -1,0 +1,6 @@
+/* Original assets from main e2e7285: preserve their proportions and transparency. */
+.nbase-brand-symbol,.nbase-brand-wordmark{display:block;object-fit:contain;flex-shrink:0}
+.brand .nbase-brand-symbol{width:36px;height:36px}
+[data-theme=light] .nbase-brand-wordmark,.light img[src*="nbase-wordmark.png"],.light img[src$="/supabase-logo.svg"]{filter:brightness(0)}
+/* Sign-in deliberately keeps its dark surface even after a light workspace. */
+#login .nbase-brand-wordmark{filter:none}

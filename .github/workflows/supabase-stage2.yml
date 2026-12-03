@@ -1,0 +1,22 @@
+name: Experimental Supabase Stage 2
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upstream-stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Official Supabase provisioning and supabase-js contract
+        run: bash deploy/docker/test-supabase-stage2.sh --integration

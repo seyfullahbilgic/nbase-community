@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
+import { jwtVerify } from '../apps/provisioner/dependencies/jose/index.js';
+const secret='isolated-test-key-not-a-deployment-secret';
+const header=Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('base64url');
+const payload=Buffer.from(JSON.stringify({role:'anon',iss:'supabase',exp:Math.floor(Date.now()/1000)+60})).toString('base64url');
+const unsigned=header+'.'+payload,signature=createHmac('sha256',secret).update(unsigned).digest('base64url'),token=unsigned+'.'+signature;
+assert.equal((await jwtVerify(token,new TextEncoder().encode(secret))).payload.role,'anon');
+await assert.rejects(jwtVerify(token,new TextEncoder().encode('different-test-key')));
+await assert.rejects(jwtVerify(unsigned+'.'+signature.slice(0,-2)+'xx',new TextEncoder().encode(secret)));
+console.log('PASS: offline Edge JOSE dependency and HS256 verification');

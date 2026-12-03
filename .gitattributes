@@ -1,0 +1,3 @@
+# Preserve third-party bytes exactly; integrity is checked by the Go manifests.
+apps/provisioner/upstream/** -whitespace linguist-vendored
+apps/provisioner/dependencies/** -whitespace linguist-vendored

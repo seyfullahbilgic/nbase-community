@@ -1,0 +1,114 @@
+/* Three scopes match the reference hierarchy: organizations, projects, workspace. */
+body[data-workspace-scope]{--nb-bg:#111313;--nb-sidebar:#151717;--nb-panel:#191b1b}
+[data-theme=light] body[data-workspace-scope]{--nb-bg:#fcfcfc;--nb-sidebar:#f8f9fa;--nb-panel:#fff}
+body[data-workspace-scope]>.shell{max-width:none;padding:0!important}
+body[data-workspace-scope]>.shell>h1,body[data-workspace-scope]>.shell>p,body[data-workspace-scope] .workspace-actions,body[data-workspace-scope] .organization-card,body[data-workspace-scope] .project-card>h2,body[data-workspace-scope] .workspace-create{display:none}
+body[data-workspace-scope] .workspace-layout{display:block;margin:0;padding:0}
+body[data-workspace-scope] .project-card{background:none;border:0;border-radius:0;padding:0;margin:0}
+body[data-workspace-scope]>header{padding:0 14px;gap:8px;justify-content:flex-start;height:48px;background:var(--nb-bg)}
+body[data-workspace-scope] .brand{font-size:14px;cursor:pointer;display:flex;align-items:center;gap:5px}
+body[data-workspace-scope] .brand>span:last-child{display:none}
+body[data-workspace-scope] .brand-context{white-space:nowrap;color:var(--nb-muted);font-size:12px;margin-left:8px}
+body[data-workspace-scope] .workspace-header{display:flex;gap:8px;flex:1;min-width:0;justify-content:flex-start}
+body[data-workspace-scope] #accountMenu{margin-left:auto;order:5}
+body[data-workspace-scope] #teamMenu{order:4}
+body[data-workspace-scope] #refresh{order:3;margin-left:auto}
+body[data-workspace-scope] #logout{display:none}
+body[data-workspace-scope=organizations] #organizationSlot,body[data-workspace-scope=organizations] #projectSlot,body[data-workspace-scope=organizations] #teamMenu{display:none}
+body[data-workspace-scope=organization] #projectSlot{display:none}
+body[data-workspace-scope=project] #projectSlot::before{content:'/';color:var(--nb-faint);margin-right:10px}
+body[data-workspace-scope] #projectSlot{display:flex;align-items:center}
+body[data-workspace-scope] .nbase-context-trigger,body[data-workspace-scope] .nbase-select-trigger{font-size:12px}
+body[data-workspace-scope] #accountMenu>span:not(.nbase-avatar),body[data-workspace-scope] #accountMenu>svg{display:none}
+body[data-workspace-scope] #accountMenu .nbase-avatar{border-radius:50%;width:27px;height:27px}
+body[data-workspace-scope] #message:not(.error){display:none}
+body[data-workspace-scope] #message.error{position:fixed;right:18px;bottom:14px;max-width:min(550px,calc(100vw - 36px));z-index:100}
+.nbase-catalogue{min-height:calc(100dvh - 48px);background:var(--nb-bg)}
+.nbase-catalogue-main{max-width:1150px;margin:0 auto;padding:48px 24px 80px}
+.nbase-catalogue h1{font-size:23px;font-weight:550;letter-spacing:-.5px;margin:0 0 46px}
+.nbase-catalogue-organizations .nbase-catalogue-main{max-width:1168px}
+.nbase-catalogue-organization{display:grid;grid-template-columns:48px minmax(0,1fr)}
+.nbase-catalogue-organization>.nbase-rail{background:var(--nb-bg);padding-top:10px;gap:5px}
+.nbase-catalogue-organization .nbase-catalogue-main{width:100%;max-width:1230px}
+.nbase-catalogue-tools{display:flex;align-items:center;gap:8px;margin-bottom:16px;min-width:0}
+.nbase-catalogue-tools input{max-width:280px;height:30px;padding:6px 10px;font-size:12px;background:var(--nb-bg);border-color:var(--nb-border-strong)}
+.nbase-catalogue-tools>button:last-child{margin-left:auto;white-space:nowrap}
+.nbase-catalogue-tools button,.nbase-catalogue-tools select{font-size:11px;height:29px;padding:4px 9px;white-space:nowrap}
+.nbase-catalogue-tools select{width:auto;background:var(--nb-panel);border-color:var(--nb-border-strong)}
+.nbase-organization-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nbase-organization-card{display:flex;align-items:center;gap:13px;min-height:71px;padding:13px 15px;border:1px solid var(--nb-border);border-radius:10px;text-decoration:none;background:var(--nb-panel);color:var(--nb-text)}
+.nbase-organization-card:hover{border-color:var(--nb-border-strong);background:var(--nb-hover)}
+.nbase-organization-card>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.nbase-organization-card strong{font-size:13px;font-weight:550;overflow-wrap:anywhere}
+.nbase-organization-card .muted{font-size:11px}
+.nbase-catalogue-symbol{display:grid;place-items:center;width:31px;height:31px;flex-shrink:0;border:1px solid var(--nb-border);border-radius:50%}
+.nbase-catalogue-symbol img,.nbase-database-node img{filter:invert(1);opacity:.75}
+[data-theme=light] .nbase-catalogue-symbol img,[data-theme=light] .nbase-database-node img{filter:none}
+.nbase-projects-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px}
+.nbase-project-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nbase-project-tile{position:relative;border:1px solid var(--nb-border);border-radius:8px;background:var(--nb-panel);min-height:178px;overflow:hidden}
+.nbase-project-tile:hover{border-color:var(--nb-border-strong)}
+.nbase-project-card-link{display:flex;flex-direction:column;gap:8px;padding:24px 20px 19px;min-height:178px;text-decoration:none;color:var(--nb-text)}
+.nbase-project-card-link>strong{font-size:13px;font-weight:550;margin-right:22px;overflow-wrap:anywhere}
+.nbase-project-card-link>.muted{font-size:12px}
+.nbase-project-card-state{display:flex;align-items:center;gap:8px;font-size:11px;margin-top:auto;padding-top:44px}
+.nbase-status-dot{color:var(--nb-faint);font-size:14px}
+[data-state=ready]>.nbase-status-dot{color:var(--nb-green)}
+[data-state=failed]>.nbase-status-dot{color:var(--nb-danger)}
+.nbase-project-card-menu{position:absolute;top:18px;right:15px;background:transparent;color:var(--nb-muted);border:0;padding:2px 6px;font-size:20px}
+.nbase-project-cards.is-list{display:flex;flex-direction:column}
+.nbase-project-cards.is-list .nbase-project-tile{min-height:auto}
+.nbase-project-cards.is-list .nbase-project-card-link{min-height:auto;display:grid;grid-template-columns:1fr 1fr 1fr;padding:20px}
+.nbase-project-cards.is-list .nbase-project-card-state{padding:0;margin:0}
+.nbase-usage-summary{padding:0 0 0 0;font-size:12px}
+.nbase-usage-summary h2{font-size:13px;font-weight:550;margin:0 0 4px}
+.nbase-usage-summary>.muted{font-size:11px;margin:0 0 20px}
+.nbase-usage-summary strong{font-size:11px;color:var(--nb-muted);font-weight:500}
+.nbase-usage-summary .muted{font-size:11px;line-height:1.6}
+.nbase-usage-row{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid var(--nb-border);font-size:12px}
+.nbase-usage-summary>button{font-size:11px;margin-top:18px}
+.nbase-catalogue-empty{grid-column:1/-1;padding:32px 12px;text-align:center;border:1px dashed var(--nb-border);border-radius:8px}
+.nbase-catalogue-empty h2{font-size:16px}.nbase-catalogue-empty p{font-size:12px}
+.nbase-switcher-footer{border-top:1px solid var(--nb-border);margin-top:5px;padding-top:5px}
+.nbase-paused-wrap{min-height:calc(100dvh - 160px);display:grid;place-items:center;padding:30px 10px}
+.nbase-paused-card{max-width:640px;width:100%;border:1px solid var(--nb-border);border-radius:9px;background:var(--nb-panel);padding:22px 22px 0;overflow:hidden}
+.nbase-paused-card h2{font-size:19px;font-weight:550;line-height:1.5;margin:20px 0 16px}
+.nbase-paused-card p{font-size:12px;line-height:1.8;margin:10px 0}
+.nbase-pause-symbol{display:grid;place-items:center;border:2px solid var(--nb-faint);border-radius:50%;width:42px;height:42px;color:var(--nb-muted);font-size:22px}
+.nbase-paused-actions{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--nb-border);padding:16px 0;margin-top:20px}
+.nbase-paused-card footer{position:relative;padding:20px 0 22px;border-top:1px solid var(--nb-border)}
+.nbase-paused-card footer strong{font-size:13px;font-weight:500}.nbase-paused-card footer button{font-size:11px;margin-top:8px}
+.nbase-overview-hero{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin:30px 0 40px;min-height:300px}
+.nbase-overview-hero h2{font-size:24px;font-weight:550;letter-spacing:-.6px;margin:0 0 10px}
+.nbase-overview-hero p{font-size:12px}
+.nbase-overview-facts{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px;margin-top:35px}
+.nbase-overview-facts>div{display:flex;flex-direction:column;gap:7px}
+.nbase-overview-facts .small{font-size:9px;letter-spacing:1px}
+.nbase-overview-facts strong{font-size:12px;font-weight:500}
+.nbase-database-map{display:grid;place-items:center;min-height:320px;border:1px solid var(--nb-border);border-radius:7px;background-image:radial-gradient(var(--nb-border-strong) .7px,transparent .7px);background-size:16px 16px;padding:25px}
+.nbase-database-node{display:grid;grid-template-columns:24px 1fr;gap:8px 10px;background:var(--nb-panel);padding:16px 20px;border:1px solid var(--nb-border-strong);border-radius:6px;box-shadow:0 8px 18px #0002}
+.nbase-database-node strong{font-size:12px;font-weight:500}.nbase-database-node p{grid-column:2;margin:0}.nbase-database-node>.pill{grid-column:2;font-size:10px;width:max-content}
+.nbase-overview-charts{margin:20px 0}.nbase-overview-services{margin-top:28px}.nbase-overview-services h3{font-size:14px;font-weight:500}
+.nbase-core-workspace{padding:30px}
+[hidden]{display:none!important}
+@media(min-width:1600px){.nbase-catalogue-main{padding-top:50px}.nbase-catalogue-organization .nbase-catalogue-main{max-width:1250px}.nbase-project-card-link{min-height:178px}}
+@media(max-width:1150px){.nbase-projects-layout{grid-template-columns:minmax(0,1fr) 240px;gap:20px}.nbase-project-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.nbase-catalogue-tools{flex-wrap:wrap}.nbase-catalogue-tools input{max-width:none;flex:1;min-width:170px}}
+@media(max-width:760px){body[data-workspace-scope]>header{height:auto;min-height:48px;padding:8px 10px;flex-wrap:wrap;gap:4px}body[data-workspace-scope] .workspace-header{gap:3px;flex-wrap:wrap}body[data-workspace-scope] #teamMenu{display:inline-flex;padding:0}body[data-workspace-scope] #teamMenu>span:not(.nbase-avatar),body[data-workspace-scope] #teamMenu>svg{display:none}body[data-workspace-scope] .nbase-context-select,body[data-workspace-scope] .nbase-select-trigger{max-width:130px}body[data-workspace-scope] .brand-context{display:none}body[data-workspace-scope] #refresh{display:inline-flex}body[data-workspace-scope] #accountMenu{padding:0;margin-left:auto}.nbase-catalogue-main{padding:32px 18px}.nbase-catalogue h1{font-size:21px;margin-bottom:30px}.nbase-organization-grid{grid-template-columns:1fr}.nbase-catalogue-organization{grid-template-columns:42px minmax(0,1fr)}.nbase-catalogue-organization .nbase-catalogue-main{padding:30px 14px}.nbase-projects-layout{grid-template-columns:1fr}.nbase-project-cards{grid-template-columns:1fr}.nbase-usage-summary{border-top:1px solid var(--nb-border);padding-top:24px}.nbase-overview-hero{grid-template-columns:1fr;gap:24px;margin:8px 0 24px}.nbase-database-map{min-height:200px}.nbase-paused-wrap{padding:12px 0;min-height:70dvh}.nbase-paused-card{padding:18px 16px 0}.nbase-paused-card h2{font-size:17px}.nbase-project-cards.is-list .nbase-project-card-link{grid-template-columns:1fr;gap:10px}.nbase-project-card-state{padding-top:20px}.nbase-paused-actions{flex-wrap:wrap}}
+body[data-workspace-scope]>header>div:first-child{display:flex;align-items:center;gap:8px}
+body[data-workspace-scope] #accountMenu{margin-left:0}
+.nbase-app-shell:has(.nbase-paused-wrap){grid-template-columns:48px minmax(0,1fr)}
+.nbase-app-shell:has(.nbase-paused-wrap) .nbase-sidebar{display:none}
+body[data-workspace-scope] #organizationSlot{display:flex;align-items:center;gap:4px}
+body[data-workspace-scope=organizations] #organizationSlot{display:none}
+.nbase-plan-badge{font-size:9px;color:var(--nb-muted);border:1px solid var(--nb-border-strong);border-radius:4px;padding:1px 5px;line-height:14px}
+.nbase-overview-status-link{font-size:11px;color:var(--nb-muted);text-underline-offset:3px}
+@media(max-width:760px){.nbase-plan-badge{display:none}}
+@media(max-width:760px){
+  body[data-workspace-scope] .workspace-header{flex-wrap:nowrap;gap:3px}
+  body[data-workspace-scope] #organizationSlot,body[data-workspace-scope] #projectSlot{flex:1;min-width:0}
+  body[data-workspace-scope] #organizationSlot .nbase-context-select,body[data-workspace-scope] #projectSlot .nbase-context-select{width:100%;max-width:100%}
+  body[data-workspace-scope] .nbase-select-trigger{max-width:100%;min-width:0;padding:4px}
+  body[data-workspace-scope] #projectSlot::before{margin-right:3px}
+  body[data-workspace-scope] #refresh,body[data-workspace-scope] #accountMenu,body[data-workspace-scope] #teamMenu{flex-shrink:0}
+}
+.nbase-content:has(.nbase-overview-hero){max-width:1240px;width:100%;margin:0 auto}

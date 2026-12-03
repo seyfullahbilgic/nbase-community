@@ -1,0 +1,8 @@
+/* Own application chrome is provided by nBase. Keep the upstream resource
+   browser/grid/editor intact; hide only the global branded navigation chrome. */
+header:has(img[alt="Supabase"]),header:has(a[href="/project/default"] img),nav:has(img[alt="Supabase"]){display:none!important}
+img[alt="Supabase"],img[src$="/supabase-logo.svg"]{visibility:hidden!important}
+a:has(>img[alt="Supabase"]){position:relative}
+a:has(>img[alt="Supabase"])::after{content:"";position:absolute;inset:0;background:url("/__nbase/brand/nbase-wordmark.png?v=e2e7285") center/contain no-repeat}
+
+.light a:has(>img[alt="Supabase"])::after{filter:brightness(0)}

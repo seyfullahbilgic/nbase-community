@@ -1,0 +1,76 @@
+/* Shared interaction surfaces, all colors inherit the Studio shell theme. */
+[data-settings-managed]{display:none!important}
+.nbase-context-trigger,.nbase-select-trigger{display:inline-flex;align-items:center;gap:9px;min-height:32px;padding:5px 9px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--nb-text);font-size:12px;line-height:20px;white-space:nowrap}
+.nbase-context-trigger:hover,.nbase-select-trigger:hover,.nbase-context-trigger[aria-expanded=true],.nbase-select-trigger[aria-expanded=true]{background:var(--nb-hover);border-color:var(--nb-border)}
+.nbase-avatar{display:inline-grid;place-items:center;width:23px;height:23px;border:1px solid var(--nb-border-strong);border-radius:6px;background:var(--nb-panel);font-size:9px;font-weight:600;color:var(--nb-muted)}
+.nbase-context-trigger>svg,.nbase-select-trigger>svg{color:var(--nb-muted);flex-shrink:0}
+.nbase-context-select{display:inline-flex;align-items:center;min-width:0;max-width:240px}
+.nbase-select-trigger{width:100%;justify-content:space-between;text-align:left;max-width:240px}
+.nbase-select-trigger>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nbase-popover{position:fixed;z-index:80;padding:5px;background:var(--nb-panel);border:1px solid var(--nb-border-strong);border-radius:8px;box-shadow:0 12px 35px #0004;overflow:auto;color:var(--nb-text);font-size:12px;animation:nbase-popover-enter .1s ease-out}
+.nbase-menu-identity{padding:11px 12px 13px;margin-bottom:5px;border-bottom:1px solid var(--nb-border);display:flex;flex-direction:column;gap:3px}
+.nbase-menu-identity>strong{font-size:12px;font-weight:550;overflow:hidden;text-overflow:ellipsis}
+.nbase-menu-identity>.small{font-size:11px;color:var(--nb-muted);overflow-wrap:anywhere}
+.nbase-action-menu-item{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:var(--nb-text);padding:9px 12px;border-radius:5px;text-align:left;font-size:12px;font-weight:400}
+.nbase-action-menu-item:hover,.nbase-action-menu-item:focus-visible{background:var(--nb-hover);outline:none}
+.nbase-action-menu-item.is-danger{margin-top:5px;border-top:1px solid var(--nb-border);border-radius:0 0 5px 5px;color:var(--nb-danger)}
+.nbase-select-popover>input{height:35px;background:var(--nb-bg);border:1px solid var(--nb-border);font-size:12px;margin-bottom:5px}
+.nbase-select-options{max-height:300px;overflow:auto;scrollbar-width:thin}
+.nbase-select-option{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 10px;border:0;border-radius:5px;background:transparent;text-align:left;color:var(--nb-text)}
+.nbase-select-option:hover,.nbase-select-option.is-highlighted{background:var(--nb-hover)}
+.nbase-select-option>span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nbase-select-option strong{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nbase-select-option small{font-size:10px;color:var(--nb-muted);font-weight:400}
+.nbase-selected-check{color:var(--nb-green);padding-left:10px}
+.nbase-select-options>.muted{padding:12px;font-size:12px}
+.nbase-settings-dialog{width:min(960px,calc(100vw - 48px));height:min(720px,calc(100dvh - 64px));max-width:none;max-height:none;padding:0;margin:auto;border:1px solid var(--nb-border-strong);border-radius:10px;background:var(--nb-bg);color:var(--nb-text);box-shadow:0 24px 100px #0006;overflow:hidden}
+.nbase-settings-dialog::backdrop{background:#0008;backdrop-filter:blur(2px)}
+.nbase-settings-header{position:static!important;height:72px;min-height:72px;background:var(--nb-sidebar);color:var(--nb-text);border-bottom:1px solid var(--nb-border);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nbase-settings-header h2{font-size:15px;letter-spacing:-.2px;margin:0;font-weight:550}
+.nbase-settings-header p{font-size:11px;margin:4px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:650px}
+.nbase-settings-close{display:grid;place-items:center;width:29px;height:29px;padding:0;flex-shrink:0;border:1px solid transparent;background:transparent;color:var(--nb-muted);border-radius:5px;font-size:22px;font-weight:300}
+.nbase-settings-close:hover{color:var(--nb-text);background:var(--nb-hover);border-color:var(--nb-border)}
+.nbase-settings-layout{display:grid;grid-template-columns:205px minmax(0,1fr);height:calc(100% - 72px)}
+.nbase-settings-nav{display:flex;flex-direction:column;gap:4px;padding:18px 12px;border-right:1px solid var(--nb-border);background:var(--nb-sidebar);overflow:auto}
+.nbase-settings-tab{background:transparent;border:1px solid transparent;color:var(--nb-muted);font-size:12px;text-align:left;padding:10px 12px;font-weight:400;border-radius:5px}
+.nbase-settings-tab:hover{background:var(--nb-hover);color:var(--nb-text)}
+.nbase-settings-tab[aria-selected=true]{background:var(--nb-active);color:var(--nb-text);border-color:var(--nb-border)}
+.nbase-settings-main{padding:26px 28px;overflow:auto;scrollbar-width:thin;min-width:0}
+.nbase-settings-pane>h3{font-size:20px;font-weight:500;letter-spacing:-.5px;margin:0 0 20px}
+.nbase-settings-pane>h2{font-size:14px;color:var(--nb-muted);margin:0 0 8px}
+.nbase-settings-pane>p{font-size:12px;line-height:1.7;margin-bottom:20px;color:var(--nb-muted)}
+.nbase-settings-pane>details{margin:16px 0;background:var(--nb-panel);border:1px solid var(--nb-border);border-radius:7px;padding:8px 18px}
+.nbase-settings-pane details>summary{padding:10px 0;font-size:12px;color:var(--nb-text);font-weight:500}
+.nbase-settings-pane details details{border-top:1px solid var(--nb-border);padding:5px 0;margin:12px 0}
+.nbase-settings-pane form{padding-bottom:8px}
+.nbase-settings-pane label{font-size:12px;color:var(--nb-muted);margin:14px 0 6px}
+.nbase-settings-pane input,.nbase-settings-pane select,.nbase-settings-pane textarea{min-height:36px;padding:9px 11px;font-size:12px;background:var(--nb-input);border-color:var(--nb-border-strong);border-radius:5px;color:var(--nb-text)}
+.nbase-settings-pane input[type=checkbox]{width:auto;min-height:auto;vertical-align:middle}
+.nbase-settings-pane select{cursor:pointer}
+.nbase-settings-pane>button,.nbase-settings-pane details>button{margin:5px 8px 8px 0}
+.nbase-settings-pane button{font-size:11px;padding:7px 11px}
+.nbase-settings-pane pre{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px}
+.nbase-settings-pane .dashboard-table-scroll{margin:14px 0;border-color:var(--nb-border);border-radius:6px}
+.nbase-settings-pane table{font-size:11px}
+.nbase-settings-pane th,.nbase-settings-pane td{padding:9px 10px;border-color:var(--nb-border)}
+.nbase-settings-pane th{background:var(--nb-hover);color:var(--nb-muted)}
+.nbase-settings-pane dl{display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,2fr);font-size:12px;gap:8px 18px}
+.nbase-settings-pane dt{color:var(--nb-muted);overflow-wrap:anywhere}
+.nbase-settings-pane dd{margin:0;overflow-wrap:anywhere}
+.cloud-form-result:empty{display:none}
+.cloud-form-result{margin:14px 0 6px;padding:12px 14px;background:var(--nb-green-bg);border:1px solid var(--nb-border);border-radius:5px;font-size:12px;overflow-wrap:anywhere}
+.nbase-health-banner{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;padding:20px 22px;margin:24px 0;border:1px solid var(--nb-border);border-radius:8px;background:var(--nb-panel)}
+.nbase-health-banner>h2{margin:0;font-size:16px;font-weight:500}.nbase-health-banner>p{grid-column:2;margin:0;font-size:12px}
+.nbase-health-banner.is-healthy{border-color:color-mix(in srgb,var(--nb-green) 35%,var(--nb-border));background:var(--nb-green-bg)}
+.nbase-health-banner.is-healthy>.pill{color:var(--nb-green);border-color:var(--nb-green)}
+.nbase-operation-history{margin:16px 0 24px;border:1px solid var(--nb-border);padding:5px 16px;border-radius:7px;background:var(--nb-panel)}
+.nbase-operation-history summary{font-size:12px;color:var(--nb-muted)}
+.nbase-operation-history pre{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;background:var(--nb-bg);color:var(--nb-muted)}
+.notice.warning{background:color-mix(in srgb,#c89436 12%,var(--nb-bg));border-color:#9e792f;color:var(--nb-text)}
+@keyframes nbase-popover-enter{from{opacity:0;translate:0 -3px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.nbase-popover{animation:none}}
+@media(max-width:760px){.nbase-settings-dialog{width:calc(100vw - 20px);height:calc(100dvh - 24px);border-radius:8px}.nbase-settings-header{height:67px;min-height:67px;padding:12px 16px}.nbase-settings-header p{max-width:240px}.nbase-settings-layout{display:flex;flex-direction:column;height:calc(100% - 67px)}.nbase-settings-nav{flex-direction:row;flex-shrink:0;border-right:0;border-bottom:1px solid var(--nb-border);padding:9px;gap:4px;overflow-x:auto}.nbase-settings-tab{white-space:nowrap;padding:8px 10px;font-size:11px}.nbase-settings-main{padding:20px 16px;flex:1}.nbase-context-select{max-width:155px}.nbase-select-trigger{max-width:155px;font-size:11px}.nbase-context-trigger{font-size:11px;padding:4px 6px;gap:5px}.nbase-avatar{width:20px;height:20px;font-size:8px}.nbase-settings-pane>h3{font-size:18px}.nbase-health-banner{padding:16px;grid-template-columns:1fr}.nbase-health-banner>p{grid-column:1}}
+.nbase-create-dialog .nbase-create-card{margin:0;padding:0;border:0;background:transparent}.nbase-create-dialog .nbase-create-card>h2{font-size:19px;margin-bottom:22px}.nbase-create-dialog .nbase-settings-tab[aria-pressed=true]{background:var(--nb-active);border-color:var(--nb-border);color:var(--nb-text)}.nbase-create-dialog input,.nbase-create-dialog select{font-size:12px;min-height:37px}.nbase-workspace-refresh{font-size:19px;padding:3px 7px!important;width:30px;height:30px;line-height:20px;background:transparent}.nbase-app-shell{height:calc(100dvh - var(--nbase-shell-top,48px))}
+@media(max-width:760px){.nbase-app-shell.menu-open .nbase-sidebar{top:var(--nbase-shell-top,150px)}}
+
+.nbase-mfa-setup{max-width:540px;padding:12px 0}.nbase-mfa-setup form{display:grid;gap:14px;margin:18px 0}.nbase-mfa-setup p{line-height:1.6}.nbase-mfa-qr{display:block;max-width:100%;height:auto;background:#fff;border:12px solid #fff;border-radius:8px;margin:18px 0;box-sizing:border-box}.nbase-mfa-setup code{display:block;overflow-wrap:anywhere;padding:12px;font-size:14px;user-select:all}.nbase-mfa-recovery{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;padding:16px;background:var(--nb-bg);border:1px solid var(--nb-border);border-radius:6px}.nbase-mfa-setup input[inputmode=numeric]{max-width:220px;letter-spacing:.25em;font-size:20px}

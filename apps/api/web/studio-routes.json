@@ -1,0 +1,15 @@
+{
+  "": "/",
+  "overview": "/project/default",
+  "database": "/project/default/editor",
+  "sql": "/project/default/sql/new",
+  "db-schemas": "/project/default/database/schemas",
+  "db-functions": "/project/default/database/functions",
+  "db-roles": "/project/default/database/roles",
+  "db-extensions": "/project/default/database/extensions",
+  "auth": "/project/default/auth/users",
+  "auth-policies": "/project/default/database/policies",
+  "storage": "/project/default/storage/files",
+  "storage-policies": "/project/default/storage/files/policies",
+  "realtime": "/project/default/realtime/inspector"
+}

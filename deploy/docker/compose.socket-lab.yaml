@@ -1,0 +1,52 @@
+# Disposable, isolated socket transport lab. Does not modify running project proxy.
+# Usage: docker compose -f compose.socket-lab.yaml --profile socket-lab up --build
+name: nbase-socket-lab
+services:
+  socket-lab-volume-init:
+    profiles: ["socket-lab"]
+    image: busybox:1.36
+    command: ["sh","-c","chown 10001:10001 /run/nbase-proxy && chmod 0700 /run/nbase-proxy"]
+    volumes: [socket-lab:/run/nbase-proxy]
+    network_mode: "none"
+  socket-lab-app:
+    profiles: ["socket-lab"]
+    image: busybox:1.36
+    command: ["sh","-c","mkdir -p /www && echo 'nBase demo application ready' > /www/index.html && httpd -f -p 8080 -h /www"]
+    networks:
+      socket-lab-project:
+        aliases: [nbase_app_00000000000000000000000000000000]
+    security_opt: ["no-new-privileges:true"]
+  socket-lab-proxy:
+    profiles: ["socket-lab"]
+    build: ../../apps/gateway
+    image: nbase-socket-lab-gateway:phase35c
+    environment:
+      UPSTREAM_APP: nbase_app_00000000000000000000000000000000
+      NBASE_GATEWAY_UNIX_SOCKET: enabled
+    volumes: [socket-lab:/run/nbase-proxy]
+    networks: [socket-lab-project]
+    depends_on:
+      socket-lab-app:
+        condition: service_started
+      socket-lab-volume-init:
+        condition: service_completed_successfully
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+  socket-lab-relay:
+    profiles: ["socket-lab"]
+    build: ../../apps/relay
+    environment:
+      NBASE_RELAY_TOKEN: ${NBASE_RELAY_TOKEN:?Set a 32+ character NBASE_RELAY_TOKEN}
+    volumes: [socket-lab:/run/nbase-proxy]
+    networks: [socket-lab-control]
+    depends_on: [socket-lab-proxy]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    ports: ["127.0.0.1:18091:8091"]
+volumes:
+  socket-lab:
+networks:
+  socket-lab-project:
+    internal: true
+  socket-lab-control:
+    driver: bridge

@@ -1,0 +1,8 @@
+# Explicit temporary HTTP/IP mode. The installer sets the required opt-in flags.
+services:
+  api:
+    ports:
+      - "8081:8081" # authenticated Studio, isolated from the Dashboard origin
+      - "8082:8082" # public JWT/RLS Data API; management cookies are stripped
+  edge:
+    command: ["caddy", "reverse-proxy", "--from", "http://:80", "--to", "api:8080"]

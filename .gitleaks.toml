@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 checksums of vendored JavaScript files"
+condition = "AND"
+paths = ['''^apps/provisioner/dependencies/manifest\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"jose/[^"]+\.js": "[a-f0-9]{64}",?\s*$''']
+targetRules = ["generic-api-key"]

@@ -1,0 +1,158 @@
+services:
+  gateway-image:
+    profiles: ["gateway-build"]
+    image: nbase-project-gateway:phase22
+    build: ../../apps/gateway
+    environment:
+      UPSTREAM_APP: "nbase_app_00000000000000000000000000000000"
+    network_mode: "none"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+  api:
+    build: ../../apps/api
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      com.nbase.control-plane: ${COMPOSE_PROJECT_NAME:-docker}
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PORT: "8080"
+      NBASE_CONSOLE_PATH: ${NBASE_CONSOLE_PATH:-}
+      NBASE_ALLOW_PROJECT_EGRESS: ${NBASE_ALLOW_PROJECT_EGRESS:-disabled}
+      NBASE_IP_ACCESS: ${NBASE_IP_ACCESS:-disabled}
+      NBASE_LOG_COLLECTION: ${NBASE_LOG_COLLECTION:-disabled}
+      NBASE_OIDC_ISSUER: ${NBASE_OIDC_ISSUER:-}
+      NBASE_OIDC_CLIENT_ID: ${NBASE_OIDC_CLIENT_ID:-}
+      NBASE_OIDC_CLIENT_SECRET: ${NBASE_OIDC_CLIENT_SECRET:-}
+      NBASE_OIDC_AUTO_LINK: ${NBASE_OIDC_AUTO_LINK:-disabled}
+      NBASE_PLATFORM_ENABLED: ${NBASE_PLATFORM_ENABLED:-}
+      NBASE_PLATFORM_SIGNUP: ${NBASE_PLATFORM_SIGNUP:-}
+      NBASE_PUBLIC_ORIGIN: ${NBASE_PUBLIC_ORIGIN:-}
+      NBASE_DATA_ORIGIN: ${NBASE_DATA_ORIGIN:-}
+      NBASE_STUDIO_ORIGIN: ${NBASE_STUDIO_ORIGIN:-}
+      NBASE_INSECURE_HTTP: ${NBASE_INSECURE_HTTP:-}
+      NBASE_SMTP_HOST: ${NBASE_SMTP_HOST:-}
+      NBASE_SMTP_PORT: ${NBASE_SMTP_PORT:-}
+      NBASE_SMTP_FROM: ${NBASE_SMTP_FROM:-}
+      NBASE_SMTP_USERNAME: ${NBASE_SMTP_USERNAME:-}
+      NBASE_SMTP_PASSWORD: ${NBASE_SMTP_PASSWORD:-}
+      NBASE_STRIPE_SECRET_KEY: ${NBASE_STRIPE_SECRET_KEY:-}
+      NBASE_STRIPE_WEBHOOK_SECRET: ${NBASE_STRIPE_WEBHOOK_SECRET:-}
+      NBASE_STRIPE_PRICE_PRO: ${NBASE_STRIPE_PRICE_PRO:-}
+      NBASE_STRIPE_PRICE_BUSINESS: ${NBASE_STRIPE_PRICE_BUSINESS:-}
+      NBASE_EDGE_ENABLED: ${NBASE_EDGE_ENABLED:-}
+      NBASE_PROJECT_DOMAIN_SUFFIX: ${NBASE_PROJECT_DOMAIN_SUFFIX:-}
+      NBASE_SUPABASE_STACKS: ${NBASE_SUPABASE_STACKS:-disabled}
+      NBASE_PROVISIONER_TOKEN: ${NBASE_PROVISIONER_TOKEN:-}
+      NBASE_CORE_BACKEND: ${NBASE_CORE_BACKEND:-disabled}
+      NBASE_CORE_KEY: ${NBASE_CORE_KEY:-}
+      NBASE_ENABLE_UNSAFE_SQL: ${NBASE_ENABLE_UNSAFE_SQL:-disabled}
+      DATABASE_URL: postgres://nbase:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/nbase?sslmode=disable
+      NBASE_API_KEY: ${NBASE_API_KEY:?Set NBASE_API_KEY}
+      WORKER_TOKEN: ${WORKER_TOKEN:-}
+      PROJECT_POSTGRES_ADMIN_URL: postgres://nbase_provisioner:${PROJECT_POSTGRES_PASSWORD:?Set PROJECT_POSTGRES_PASSWORD}@project-postgres:5432/postgres?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+      project-postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  docker-worker:
+    profiles: ["unsafe-docker-worker"]
+    build: ../../apps/worker
+    environment:
+      WORKER_TOKEN: ${WORKER_TOKEN:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+  supabase-provisioner:
+    profiles: ["unsafe-supabase-provisioner"]
+    build: ../../apps/provisioner
+    environment:
+      NBASE_PROVISIONER_TOKEN: ${NBASE_PROVISIONER_TOKEN:-}
+      NBASE_IP_ACCESS: ${NBASE_IP_ACCESS:-disabled}
+      NBASE_STACK_STATE_ROOT: ${NBASE_STACK_STATE_ROOT:-/var/lib/nbase/stacks}
+      NBASE_RELEASES_ROOT: ${NBASE_RELEASES_ROOT:-/var/lib/nbase/releases}
+      NBASE_CONTROL_COMPOSE_PROJECT: ${COMPOSE_PROJECT_NAME:-docker}
+      NBASE_ENABLE_PROJECT_MIGRATIONS: ${NBASE_ENABLE_PROJECT_MIGRATIONS:-disabled}
+      NBASE_BACKUP_KEY: ${NBASE_BACKUP_KEY:-}
+      NBASE_BACKUP_PREVIOUS_KEYS: ${NBASE_BACKUP_PREVIOUS_KEYS:-}
+      NBASE_BACKUP_S3_ENDPOINT: ${NBASE_BACKUP_S3_ENDPOINT:-}
+      NBASE_BACKUP_S3_BUCKET: ${NBASE_BACKUP_S3_BUCKET:-}
+      NBASE_BACKUP_S3_REGION: ${NBASE_BACKUP_S3_REGION:-}
+      NBASE_BACKUP_S3_ACCESS_KEY: ${NBASE_BACKUP_S3_ACCESS_KEY:-}
+      NBASE_BACKUP_S3_SECRET_KEY: ${NBASE_BACKUP_S3_SECRET_KEY:-}
+      NBASE_BACKUP_S3_SESSION_TOKEN: ${NBASE_BACKUP_S3_SESSION_TOKEN:-}
+      NBASE_ENABLE_RESTORE: ${NBASE_ENABLE_RESTORE:-}
+      NBASE_ALLOW_PROJECT_EGRESS: ${NBASE_ALLOW_PROJECT_EGRESS:-}
+      NBASE_RELEASE_MANIFESTS: ${NBASE_RELEASE_MANIFESTS:-}
+      NBASE_PUBLIC_ORIGIN: ${NBASE_PUBLIC_ORIGIN:-}
+      NBASE_DATA_ORIGIN: ${NBASE_DATA_ORIGIN:-}
+      NBASE_ACME_EMAIL: ${NBASE_ACME_EMAIL:-}
+      NBASE_ACME_DIRECTORY: ${NBASE_ACME_DIRECTORY:-}
+      NBASE_EDGE_ENABLED: ${NBASE_EDGE_ENABLED:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - edge_admin:/run/nbase-edge
+      - ${NBASE_RELEASES_ROOT:-/var/lib/nbase/releases}:${NBASE_RELEASES_ROOT:-/var/lib/nbase/releases}:ro
+      # Same absolute directory on the Docker host and in this container.
+      - ${NBASE_STACK_STATE_ROOT:-/var/lib/nbase/stacks}:${NBASE_STACK_STATE_ROOT:-/var/lib/nbase/stacks}
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  edge:
+    profiles: ["edge"]
+    image: caddy:2.10.2-alpine
+    labels:
+      com.nbase.control-plane: ${COMPOSE_PROJECT_NAME:-docker}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      NBASE_PLATFORM_DOMAIN: ${NBASE_PLATFORM_DOMAIN:-localhost}
+      NBASE_ACME_EMAIL: ${NBASE_ACME_EMAIL:-}
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile", "--resume"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - edge_data:/data
+      - edge_config:/config
+      - edge_admin:/run/nbase-edge
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nbase
+      POSTGRES_USER: nbase
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U nbase -d nbase"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  project-postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nbase_provisioner
+      POSTGRES_PASSWORD: ${PROJECT_POSTGRES_PASSWORD:?Set PROJECT_POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+    volumes:
+      - project_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U nbase_provisioner -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  edge_admin:
+  edge_data:
+  edge_config:
+  project_pgdata:
+  pgdata:

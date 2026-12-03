@@ -1,0 +1,548 @@
+/* Reference: Studio --header-height:3rem;
+ProjectLayout product panel:256px.
+   Tokens follow the upstream neutral surface hierarchy;
+branding stays nBase. */
+:root,[data-theme=dark] {
+  --nb-bg:#171717;
+  --nb-sidebar:#1c1c1c;
+  --nb-panel:#202020;
+  --nb-input:#171717;
+  --nb-border:#2e2e2e;
+  --nb-border-strong:#414141;
+  --nb-text:#ededed;
+  --nb-muted:#a1a1a1;
+  --nb-faint:#777;
+  --nb-hover:#282828;
+  --nb-active:#313131;
+  --nb-green:#3ecf8e;
+  --nb-green-bg:#153d2d;
+  --nb-danger-bg:#382020;
+  --nb-danger:#f2a4a4;
+  color-scheme:dark
+}
+[data-theme=light] {
+  --nb-bg:#fcfcfc;
+  --nb-sidebar:#f8f9fa;
+  --nb-panel:#fff;
+  --nb-input:#fff;
+  --nb-border:#e1e3e6;
+  --nb-border-strong:#c7cbd0;
+  --nb-text:#1c1c1c;
+  --nb-muted:#60646c;
+  --nb-faint:#858a94;
+  --nb-hover:#f0f1f3;
+  --nb-active:#e8eaed;
+  --nb-green:#16794a;
+  --nb-green-bg:#e5f5eb;
+  --nb-danger-bg:#fff0f0;
+  --nb-danger:#b42318;
+  color-scheme:light
+}
+html,body {
+  background:var(--nb-bg);
+  color:var(--nb-text)
+}
+body>header {
+  height:48px;
+  min-height:48px;
+  padding:0 20px;
+  background:var(--nb-sidebar);
+  border-color:var(--nb-border)
+}
+.brand span {
+  color:var(--nb-text)
+}
+.brand .nbase-mark {
+  display:inline-grid;
+  place-items:center;
+  width:23px;
+  height:25px;
+  background:var(--nb-green);
+  color:var(--nb-bg);
+  font-size:19px;
+  line-height:1;
+  border-radius:5px;
+  margin:0 5px 0 0;
+  font-weight:650
+}
+.brand-context {
+  font-size:11px;
+  color:var(--nb-faint)
+}
+body:has(.nbase-app-shell) .shell {
+  padding:0!important;
+  max-width:none
+}
+body:has(.nbase-app-shell) .project-card,body:has(.nbase-app-shell) .workspace-layout {
+  margin:0
+}
+body:has(.nbase-app-shell) .workspace-create {
+  position:absolute;
+  top:58px;
+  right:20px;
+  z-index:14;
+  padding:0;
+  margin:0
+}
+body:has(.nbase-app-shell) .workspace-create:not([open])>summary {
+  padding:7px 10px;
+  font-size:11px;
+  max-width:240px;
+  background:var(--nb-panel);
+  color:var(--nb-text);
+  border-color:var(--nb-border)
+}
+body:has(.nbase-app-shell) .workspace-create[open] {
+  max-width:min(780px,calc(100vw - 40px));
+  max-height:80vh;
+  overflow:auto;
+  background:var(--nb-panel);
+  box-shadow:0 15px 60px #0004;
+  padding:20px;
+  border:1px solid var(--nb-border)
+}
+.nbase-app-shell {
+  display:grid;
+  grid-template-columns:56px 256px minmax(0,1fr);
+  height:calc(100dvh - 48px);
+  min-height:560px;
+  background:var(--nb-bg)
+}
+.nbase-rail {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding:14px 0;
+  border-right:1px solid var(--nb-border);
+  background:var(--nb-sidebar);
+  overflow-y:auto
+}
+.nbase-rail-button {
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:6px;
+  padding:0;
+  color:var(--nb-muted);
+  flex-shrink:0
+}
+.nbase-rail-button:hover {
+  background:var(--nb-hover)
+}
+.nbase-rail-button[aria-pressed=true] {
+  background:var(--nb-active);
+  border-color:var(--nb-border-strong)
+}
+.nbase-rail-button img,.nbase-icon-button img,.nbase-empty-state img {
+  opacity:.8;
+  filter:invert(1)
+}
+[data-theme=light] .nbase-rail-button img,[data-theme=light] .nbase-icon-button img,[data-theme=light] .nbase-empty-state img {
+  filter:none
+}
+.nbase-org-button {
+  margin-top:auto
+}
+.nbase-sidebar {
+  padding:0 12px 20px;
+  background:var(--nb-sidebar);
+  border-right:1px solid var(--nb-border);
+  overflow:auto;
+  min-width:0
+}
+.nbase-sidebar>h2 {
+  font-size:14px;
+  font-weight:500;
+  height:55px;
+  display:flex;
+  align-items:center;
+  margin:0;
+  padding:0 12px;
+  border-bottom:1px solid var(--nb-border)
+}
+.nbase-sidebar>input {
+  font-size:11px;
+  padding:8px 10px;
+  margin:15px 4px 14px;
+  width:calc(100% - 8px);
+  height:32px;
+  background:var(--nb-bg);
+  border-color:var(--nb-border)
+}
+.nbase-menu-link {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  text-decoration:none;
+  color:var(--nb-muted);
+  font-size:12px;
+  padding:9px 12px;
+  line-height:18px;
+  margin:2px 0;
+  border-radius:5px;
+  outline-offset:-2px
+}
+.nbase-menu-link:hover {
+  background:var(--nb-hover);
+  color:var(--nb-text)
+}
+.nbase-menu-link[aria-current=page] {
+  background:var(--nb-active);
+  color:var(--nb-text)
+}
+.nbase-planned-badge {
+  font-size:9px;
+  border:1px solid var(--nb-border-strong);
+  padding:0 4px;
+  border-radius:3px;
+  color:var(--nb-faint)
+}
+.nbase-main {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:0
+}
+.nbase-page-header {
+  min-height:55px;
+  display:flex;
+  align-items:center;
+  padding:0 24px;
+  border-bottom:1px solid var(--nb-border);
+  background:var(--nb-sidebar);
+  gap:12px
+}
+.nbase-page-header>h1 {
+  margin:0;
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:0
+}
+.nbase-header-actions {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-left:auto;
+  padding-right:240px
+}
+.nbase-icon-button {
+  display:grid;
+  place-items:center;
+  padding:6px;
+  width:29px;
+  height:29px
+}
+.nbase-content {
+  flex:1;
+  min-height:0;
+  min-width:0;
+  padding:28px 32px;
+  overflow:auto;
+  scrollbar-width:thin
+}
+.nbase-content>h2 {
+  font-size:23px;
+  font-weight:500;
+  letter-spacing:-.5px;
+  margin-bottom:8px
+}
+.nbase-content>p.muted {
+  margin-bottom:24px;
+  max-width:780px
+}
+.nbase-content>section>.section-heading {
+  display:none
+}
+.nbase-content>button {
+  margin:8px 8px 8px 0
+}
+.nbase-content.has-editor {
+  padding:0;
+  overflow:hidden
+}
+.nbase-content>iframe {
+  width:100%;
+  height:100%;
+  min-height:450px;
+  border:0;
+  display:block;
+  background:var(--nb-bg)
+}
+.nbase-empty-state {
+  min-height:330px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  max-width:620px;
+  margin:50px auto;
+  padding:24px
+}
+.nbase-empty-state>img {
+  width:34px;
+  height:34px;
+  margin-bottom:24px;
+  opacity:.55
+}
+.nbase-empty-state>h2 {
+  font-size:21px
+}
+.nbase-empty-state>.pill {
+  margin-top:15px
+}
+.nbase-mobile-menu {
+  display:none
+}
+.nbase-content .dashboard-stats,.nbase-content .dashboard-stat,.nbase-content .dashboard-chart,.nbase-content .dashboard-table-scroll,.nbase-content details,.nbase-content td,.nbase-content th {
+  border-color:var(--nb-border);
+  background:var(--nb-sidebar);
+  color:var(--nb-text)
+}
+.nbase-content .dashboard-stat {
+  background:var(--nb-panel)
+}
+.nbase-content .dashboard-chart svg {
+  background:none;
+  border-bottom:1px solid var(--nb-border)
+}
+.nbase-content .small,.nbase-content .muted,.nbase-content label,.nbase-content summary {
+  color:var(--nb-muted)
+}
+.nbase-content th {
+  color:var(--nb-muted);
+  background:var(--nb-hover)
+}
+.nbase-content tbody tr:hover {
+  background:var(--nb-hover)
+}
+.nbase-content .dashboard-stats {
+  grid-template-columns:repeat(5,minmax(100px,1fr))
+}
+.nbase-content .dashboard-chart-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr))
+}
+.card,.nbase-content pre {
+  background:var(--nb-panel);
+  color:var(--nb-text);
+  border-color:var(--nb-border)
+}
+input,textarea,select {
+  background:var(--nb-input);
+  color:var(--nb-text);
+  border-color:var(--nb-border-strong)
+}
+.secondary {
+  background:var(--nb-panel);
+  color:var(--nb-text);
+  border-color:var(--nb-border-strong)
+}
+.secondary:hover {
+  background:var(--nb-hover)
+}
+.notice {
+  background:var(--nb-green-bg);
+  border-color:var(--nb-border-strong);
+  color:var(--nb-text)
+}
+.notice.error {
+  background:var(--nb-danger-bg);
+  color:var(--nb-danger);
+  border-color:var(--nb-danger)
+}
+.pill {
+  border-color:var(--nb-border-strong);
+  color:var(--nb-muted)
+}
+.muted,.small {
+  color:var(--nb-muted)
+}
+body:has(.nbase-app-shell) #message {
+  position:fixed;
+  bottom:16px;
+  right:20px;
+  z-index:60;
+  max-width:480px;
+  margin:0;
+  padding:12px 18px;
+  border:1px solid var(--nb-border-strong);
+  box-shadow:0 4px 20px #0003;
+  font-size:12px
+}
+.nbase-content .studio-workspace {
+  min-height:0
+}
+.nbase-content .studio-workspace-bar {
+  padding:8px 16px
+}
+.nbase-content .studio-native-canvas {
+  height:560px;
+  min-height:0
+}
+.nbase-content .project-setup-state {
+  padding-top:55px
+}
+#cloudAccount[open],#cloudOrganization[open] {
+  background:var(--nb-panel);
+  color:var(--nb-text);
+  border-color:var(--nb-border-strong);
+  top:48px
+}
+@media(max-width:1200px) {
+  .nbase-app-shell {
+    grid-template-columns:48px 216px minmax(0,1fr)
+  }
+  .nbase-content {
+    padding:24px
+  }
+  .nbase-content .dashboard-stats {
+    grid-template-columns:repeat(3,minmax(95px,1fr))
+  }
+  .brand-context {
+    display:none
+  }
+  .nbase-header-actions {
+    padding-right:210px
+  }
+}
+@media(max-width:760px) {
+  body>header {
+    height:auto;
+    min-height:48px;
+    padding:10px 12px
+  }
+  .workspace-header {
+    flex-wrap:wrap
+  }
+  body:has(.nbase-app-shell) .workspace-create {
+    position:static;
+    padding:8px 12px;
+    background:var(--nb-sidebar);
+    border-bottom:1px solid var(--nb-border)
+  }
+  .nbase-app-shell {
+    grid-template-columns:44px minmax(0,1fr);
+    height:calc(100dvh - 150px)
+  }
+  .nbase-sidebar {
+    display:none
+  }
+  .nbase-main {
+    grid-column:2
+  }
+  .nbase-app-shell.menu-open .nbase-sidebar {
+    display:block;
+    position:absolute;
+    z-index:25;
+    left:44px;
+    top:150px;
+    bottom:0;
+    width:240px;
+    box-shadow:10px 10px 40px #0003
+  }
+  .nbase-mobile-menu {
+    display:block;
+    font-size:10px;
+    padding:5px
+  }
+  .nbase-header-actions {
+    padding:0
+  }
+  .nbase-page-header {
+    padding:0 12px;
+    gap:8px
+  }
+  .nbase-content {
+    padding:18px 14px
+  }
+  .nbase-content .dashboard-stats {
+    grid-template-columns:repeat(2,minmax(90px,1fr))
+  }
+  .nbase-content .dashboard-chart-grid {
+    grid-template-columns:1fr
+  }
+  .nbase-rail-button {
+    width:30px;
+    height:32px
+  }
+  .nbase-rail {
+    gap:6px
+  }
+  .nbase-empty-state {
+    margin:10px auto
+  }
+  .nbase-content .dashboard-stat strong {
+    font-size:19px
+  }
+  .nbase-content.has-editor {
+    overflow:auto
+  }
+  body:has(.nbase-app-shell) #message {
+    left:12px;
+    right:12px;
+    max-width:none
+  }
+}
+.nbase-confirm-dialog {
+  max-width:440px;
+  width:calc(100vw - 32px);
+  background:var(--nb-panel);
+  color:var(--nb-text);
+  border:1px solid var(--nb-border-strong);
+  border-radius:8px;
+  padding:24px;
+  box-shadow:0 20px 70px #0008
+}
+.nbase-confirm-dialog::backdrop {
+  background:#0008
+}
+.nbase-confirm-dialog>button {
+  margin:18px 8px 0 0
+}
+.nbase-skeleton {
+  height:3px;
+  width:100%;
+  background:linear-gradient(90deg,var(--nb-border),var(--nb-green),var(--nb-border));
+  background-size:200% 100%;
+  animation:nbase-loading 1.2s linear infinite;
+  border-radius:3px;
+  margin-bottom:24px
+}
+@keyframes nbase-loading {
+  to {
+    background-position:-200% 0
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nbase-skeleton {
+    animation:none
+  }
+}
+.nbase-project-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:16px;
+  margin-top:24px
+}
+.nbase-project-card {
+  padding:22px;
+  border:1px solid var(--nb-border);
+  background:var(--nb-panel);
+  border-radius:7px
+}
+.nbase-project-card h3 {
+  margin-top:0;
+  font-size:16px
+}
+.nbase-project-card button {
+  display:block;
+  margin-top:18px
+}
+.nbase-content .dashboard-chart figcaption {
+  color:var(--nb-muted)
+}

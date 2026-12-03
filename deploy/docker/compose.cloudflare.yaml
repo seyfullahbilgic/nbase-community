@@ -1,0 +1,26 @@
+# TLS is terminated by Cloudflare. The connector has outbound-only networking;
+# no management, Studio, or Data API listener is published on the Docker host.
+services:
+  api:
+    ports: !override ["127.0.0.1:8080:8080"]
+  edge:
+    ports: !reset []
+    command: ["caddy", "reverse-proxy", "--from", "http://:80", "--to", "api:8080"]
+  cloudflared:
+    image: cloudflare/cloudflared:2026.10.0@sha256:9b49eed8f62806d5d45ddf59ecefb5710429598ea6d3fcccd2af938f621b2b07
+    user: "1000:1000"
+    command: ["tunnel", "--no-autoupdate", "run", "--token-file", "/run/secrets/tunnel_token"]
+    secrets: [tunnel_token]
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    depends_on: [api]
+    mem_limit: 256m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+secrets:
+  tunnel_token:
+    file: ${NBASE_TUNNEL_TOKEN_FILE:?Set NBASE_TUNNEL_TOKEN_FILE}

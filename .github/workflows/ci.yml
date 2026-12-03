@@ -1,0 +1,91 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - run: go build -mod=readonly ./...
+      - run: go test -mod=readonly ./...
+      - run: go vet -mod=readonly ./...
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: docker build -t nbase-api:ci ./apps/api
+  kubernetes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
+        with:
+          version: v3.20.0
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - run: helm lint deploy/helm/nbase
+      - run: helm template nbase deploy/helm/nbase > "${RUNNER_TEMP}/nbase.yaml"
+      - run: go install github.com/yannh/kubeconform/cmd/kubeconform@v0.8.0
+      - run: kubeconform -strict -summary "${RUNNER_TEMP}/nbase.yaml"
+      - name: Install kind
+        run: go install sigs.k8s.io/kind@v0.33.0
+      - uses: azure/setup-kubectl@776406bce94f63e41d621b960d78ee25c8b76ede # v4
+        with:
+          version: v1.37.3
+      - name: Deploy API and PostgreSQL to an isolated cluster
+        run: |
+          export KUBECONFIG="${RUNNER_TEMP}/nbase-kubeconfig"
+          kind create cluster --name nbase-ci --wait 120s
+          docker build -t nbase-api:helm-ci ./apps/api
+          kind load docker-image --name nbase-ci nbase-api:helm-ci
+          postgres_password="$(openssl rand -hex 32)"
+          api_key="$(openssl rand -hex 32)"
+          echo "::add-mask::$postgres_password"
+          echo "::add-mask::$api_key"
+          kubectl create secret generic nbase-api-secrets \
+            --from-literal="DATABASE_URL=postgres://postgres:${postgres_password}@postgres:5432/postgres?sslmode=disable" \
+            --from-literal="NBASE_API_KEY=$api_key"
+          kubectl run postgres --image=postgres:17-alpine --port=5432 --env="POSTGRES_PASSWORD=$postgres_password"
+          kubectl expose pod postgres --port=5432
+          kubectl wait --for=condition=Ready pod/postgres --timeout=120s
+          for attempt in {1..30}; do
+            if kubectl exec postgres -- pg_isready -h 127.0.0.1 -U postgres; then break; fi
+            if [[ "$attempt" == 30 ]]; then exit 1; fi
+            sleep 2
+          done
+          helm upgrade --install nbase deploy/helm/nbase --set image.repository=nbase-api --set image.tag=helm-ci --wait --timeout=180s
+          kubectl port-forward service/nbase-api 18080:8080 > "${RUNNER_TEMP}/port-forward.log" 2>&1 &
+          forward_pid=$!
+          trap 'kill "$forward_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..15}; do
+            if curl -fsS http://127.0.0.1:18080/healthz >/dev/null && curl -fsS http://127.0.0.1:18080/readyz >/dev/null; then break; fi
+            if [[ "$attempt" == 15 ]]; then exit 1; fi
+            sleep 1
+          done
+          helm uninstall nbase --wait
+      - name: Remove disposable cluster
+        if: always()
+        run: |
+          if command -v kind >/dev/null; then
+            kind delete cluster --name nbase-ci --kubeconfig "${RUNNER_TEMP}/nbase-kubeconfig"
+          fi

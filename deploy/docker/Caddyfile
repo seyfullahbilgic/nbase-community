@@ -1,0 +1,7 @@
+{
+	admin unix//run/nbase-edge/admin.sock
+	email {$NBASE_ACME_EMAIL}
+}
+{$NBASE_PLATFORM_DOMAIN} {
+	reverse_proxy api:8080
+}
