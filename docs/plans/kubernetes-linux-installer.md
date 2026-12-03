@@ -14,7 +14,7 @@ Docker Compose mevcut projelerde geçiş tamamlanana kadar desteklenecek.
 
 İki teslim biçimi aynı sürüm manifestinden üretilecek:
 
-- `ghcr.io/seyfullahbilgic/nbase-installer:<version>`: yapılandırmayı doğrular,
+- `registry.example.com/nbase-installer:<version>`: yapılandırmayı doğrular,
   plan ve kurulum arşivi üretir; varsayılan olarak yetkisiz çalışır.
 - `nbase-linux-<version>-amd64.tar.zst`: installer binary, doğrulanmış K3s binary
   ve kurulum betiği, Helm, chart'lar, OCI imajları, lisanslar, SBOM, imza ve

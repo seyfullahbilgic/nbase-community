@@ -73,8 +73,12 @@ func sendPlatformMail(mail platformMail) error {
 	if !ok {
 		return fmt.Errorf("invalid sender")
 	}
-	if _, ok = platformEmail(mail.To); !ok {
+	to, ok := platformEmail(mail.To)
+	if !ok {
 		return fmt.Errorf("invalid recipient")
+	}
+	if strings.ContainsAny(mail.Subject, "\r\n") {
+		return fmt.Errorf("invalid subject")
 	}
 	address := net.JoinHostPort(host, port)
 	dialer := &net.Dialer{Timeout: 8 * time.Second}
@@ -111,14 +115,14 @@ func sendPlatformMail(mail platformMail) error {
 	if e = client.Mail(from); e != nil {
 		return fmt.Errorf("SMTP sender rejected")
 	}
-	if e = client.Rcpt(mail.To); e != nil {
+	if e = client.Rcpt(to); e != nil {
 		return fmt.Errorf("SMTP recipient rejected")
 	}
 	writer, e := client.Data()
 	if e != nil {
 		return fmt.Errorf("SMTP DATA rejected")
 	}
-	message := "From: " + from + "\r\nTo: " + mail.To + "\r\nSubject: " + mail.Subject + "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n" + mail.Body + "\r\n"
+	message := "From: " + from + "\r\nTo: " + to + "\r\nSubject: " + mail.Subject + "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n" + mail.Body + "\r\n"
 	if _, e = writer.Write([]byte(message)); e != nil {
 		return fmt.Errorf("SMTP write failed")
 	}

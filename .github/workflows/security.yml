@@ -33,14 +33,18 @@ jobs:
   image:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [api, worker, gateway, relay, cli]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - run: docker build -t nbase-api:security ./apps/api
+      - run: docker build -t "nbase-${{ matrix.component }}:security" "./apps/${{ matrix.component }}"
       - uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
         with:
-          image-ref: nbase-api:security
+          image-ref: nbase-${{ matrix.component }}:security
           vuln-type: os,library
           scanners: vuln
           severity: HIGH,CRITICAL
