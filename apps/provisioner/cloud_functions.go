@@ -141,7 +141,6 @@ func replaceFunctionFiles(root string, files map[string]string) error {
 		}
 	}
 	previous := temporary + "-previous"
-	defer os.RemoveAll(previous)
 	existed := false
 	if _, e = os.Stat(root); e == nil {
 		if e = os.Rename(root, previous); e != nil {
@@ -153,9 +152,14 @@ func replaceFunctionFiles(root string, files map[string]string) error {
 	}
 	if e = os.Rename(temporary, root); e != nil {
 		if existed {
-			os.Rename(previous, root)
+			if restoreErr := os.Rename(previous, root); restoreErr != nil {
+				return fmt.Errorf("function replacement and rollback failed; previous package was retained")
+			}
 		}
 		return e
+	}
+	if existed {
+		os.RemoveAll(previous)
 	}
 	return nil
 }
