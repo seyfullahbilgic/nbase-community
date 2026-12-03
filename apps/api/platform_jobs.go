@@ -153,7 +153,7 @@ func (s *server) cloudStreaming(ctx context.Context, id, method, path string, bo
 	req.Header.Set("X-Provisioner-Token", os.Getenv("NBASE_PROVISIONER_TOKEN"))
 	transport := s.supabaseTransport
 	if transport == nil {
-		transport = sharedSupabaseTransport
+		transport = internalServiceTransport
 	}
 	return (&http.Client{Transport: transport, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}).Do(req)
 }

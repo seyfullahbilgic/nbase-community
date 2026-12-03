@@ -119,7 +119,7 @@ func (s *server) supabaseStack(w http.ResponseWriter, r *http.Request) {
 	req.Header.Set("Content-Type", "application/json")
 	transport := s.supabaseTransport
 	if transport == nil {
-		transport = sharedSupabaseTransport
+		transport = internalServiceTransport
 	}
 	client := &http.Client{Transport: transport, Timeout: 23 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 	resp, e := client.Do(req)

@@ -156,7 +156,7 @@ func (s *server) ipProxyTransport() http.RoundTripper {
 	if s.supabaseTransport != nil {
 		return s.supabaseTransport
 	}
-	return sharedSupabaseTransport
+	return internalServiceTransport
 }
 
 func (s *server) ipProjectAvailable(parent context.Context, id string) bool {

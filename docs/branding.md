@@ -1,6 +1,6 @@
 # Marka görselleri
 
-Kaynak: `origin/main`, commit `e2e7285`.
+The Community preview retains the nBase symbol and wordmark.
 
 - `docs/assets/nbase-symbol.png`: yeşil sembol, 1254 × 1254.
 - `docs/assets/nbase-wordmark.png`: beyaz wordmark, 2172 × 724.

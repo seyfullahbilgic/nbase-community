@@ -21,6 +21,9 @@ import (
 )
 
 func totp(secret string, counter int64) (string, error) {
+	if counter < 0 {
+		return "", fmt.Errorf("invalid TOTP counter")
+	}
 	key, e := base32.StdEncoding.WithPadding(base32.NoPadding).DecodeString(strings.ToUpper(secret))
 	if e != nil {
 		return "", e

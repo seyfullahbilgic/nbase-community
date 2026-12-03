@@ -9,7 +9,7 @@ import (
 
 // Pool connections by upstream host. Session checks and credentials still run
 // for every request; only TCP connections, never authorization, are reused.
-var sharedSupabaseTransport = &http.Transport{
+var internalServiceTransport = &http.Transport{
 	Proxy:        nil,
 	DialContext:  (&net.Dialer{Timeout: 5 * time.Second, KeepAlive: 30 * time.Second}).DialContext,
 	MaxIdleConns: 128, MaxIdleConnsPerHost: 16,

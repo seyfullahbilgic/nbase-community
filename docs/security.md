@@ -11,8 +11,8 @@ Report security issues through the process in [SECURITY.md](../SECURITY.md).
 ## Static analysis notes
 
 - Core SQL queries validate and quote identifiers and bind row values as SQL arguments. Gosec flags the dynamic statement at the query call site even though SQL fragments and bound values are built separately.
-- Worker Docker requests use a fixed Unix socket transport. Requests from the API to the worker keep credentials on the original request by refusing to follow redirects.
+- Worker Docker requests use a fixed Unix socket transport. The API checks the worker destination, connects without an environment proxy and refuses to follow redirects. The Docker socket remains a trusted host interface.
 - The MFA implementation uses HMAC-SHA1 for TOTP compatibility. The finding applies to the hash choice inside HMAC. Verification requires a generated shared key and enforces the configured TOTP window.
 - The CLI constrains function package reads to the chosen root, checks the opened file type and caps the bytes read.
 - SMTP normalizes envelope addresses and checks message subjects before writing headers.
-- Review of the remaining analyzer findings, especially filesystem and process operations in the experimental provisioner, is in progress. The source preview has no production security attestation.
+- HTTP response body close findings in the worker and gateway describe transport cleanup after response processing. Filesystem, process and other error-handling findings still require review, especially in the experimental provisioner. The source preview has no production security attestation.

@@ -246,7 +246,7 @@ func (s *server) cloudRequest(ctx context.Context, id, method, path string, body
 	req.Header.Set("Content-Type", "application/json")
 	transport := s.supabaseTransport
 	if transport == nil {
-		transport = sharedSupabaseTransport
+		transport = internalServiceTransport
 	}
 	return (&http.Client{Transport: transport, Timeout: 28 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}).Do(req)
 }
