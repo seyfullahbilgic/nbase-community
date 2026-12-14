@@ -19,6 +19,14 @@ helm upgrade --install nbase deploy/helm/nbase -n nbase -f values.local.yaml --w
 kubectl -n nbase port-forward service/nbase-api 8080:8080
 ```
 
+Keep the port-forward running. In a second terminal, verify that the API is ready to serve requests:
+
+```sh
+curl -fsS --max-time 10 http://127.0.0.1:8080/readyz
+```
+
+Expect HTTP `200`. If the check fails, confirm the port-forward is still running and check the API pods with `kubectl -n nbase get pods`.
+
 Create the namespace before provisioning the Secret. The chart covers the API and its internal Service. Configure ingress, TLS, policies and database availability at the cluster level.
 
 ## Optional Core features
