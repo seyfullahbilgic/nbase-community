@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 mode="${1:---unit}"
 [[ "$mode" == --unit || "$mode" == --integration || "$mode" == --ubuntu ]] || { echo 'Usage: test-core-bundle.sh [--unit|--integration|--ubuntu]' >&2; exit 2; }
-command -v go >/dev/null || { echo 'Go 1.27.4 is required' >&2; exit 1; }
+command -v go >/dev/null || { echo 'Go 1.27.5 is required' >&2; exit 1; }
 work="$(mktemp -d)"
 container="nbase-core-test-${RANDOM}-$$"
 stack="nbase-core-e2e-$$"
