@@ -1,6 +1,6 @@
 # Development
 
-Install Go 1.27.4, Node.js 22, Python 3 and Docker with Compose. Each Go application under `apps/` has its own module. The dashboard ships as browser JavaScript embedded in the API.
+Install Go 1.27.5, Node.js 22, Python 3 and Docker with Compose. Each Go application under `apps/` has its own module. The dashboard ships as browser JavaScript embedded in the API.
 
 ```sh
 bash deploy/docker/test-core-bundle.sh --unit

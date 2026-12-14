@@ -17,7 +17,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
           cache: false
       - run: go build -mod=readonly ./...
       - run: go test -mod=readonly ./...
@@ -41,7 +41,7 @@ jobs:
           version: v3.20.0
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
           cache: false
       - run: helm lint deploy/helm/nbase
       - run: helm template nbase deploy/helm/nbase > "${RUNNER_TEMP}/nbase.yaml"
