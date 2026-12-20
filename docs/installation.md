@@ -25,7 +25,14 @@ Keep the port-forward running. In a second terminal, verify that the API is read
 curl -fsS --max-time 10 http://127.0.0.1:8080/readyz
 ```
 
-Expect HTTP `200`. If the check fails, confirm the port-forward is still running and check the API pods with `kubectl -n nbase get pods`.
+Expect HTTP `200`. If the check fails, confirm the port-forward is still running and check Pod readiness and the Service's EndpointSlices:
+
+```sh
+kubectl -n nbase get pods -l app=nbase-api
+kubectl -n nbase describe endpointslices -l kubernetes.io/service-name=nbase-api
+```
+
+Look for at least one endpoint with `Ready: true`. If there are no endpoints, check that the Service selector matches the Pod labels. If endpoints exist but none are ready, inspect the Pod events for readiness probe failures and check the API logs. A port-forward to a Service connects to one selected Pod; it does not verify routing through the Service's ClusterIP.
 
 Create the namespace before provisioning the Secret. The chart covers the API and its internal Service. Configure ingress, TLS, policies and database availability at the cluster level.
 
