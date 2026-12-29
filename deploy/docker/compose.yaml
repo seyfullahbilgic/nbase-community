@@ -59,6 +59,12 @@ services:
         condition: service_healthy
       project-postgres:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "3", "-O", "/dev/null", "http://127.0.0.1:8080/readyz"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
     restart: unless-stopped
   docker-worker:
     profiles: ["unsafe-docker-worker"]
