@@ -82,6 +82,8 @@ YAML
  if [[ -f /etc/ssl/certs/ca-certificates.crt ]]; then build_args+=(--secret id=proxy_ca,src=/etc/ssl/certs/ca-certificates.crt); fi
  docker --host=unix:///var/run/docker.sock build "${build_args[@]}" -t "$NBASE_TEST_API_IMAGE" apps/api
  compose up -d --wait
+ api_health="$(docker --host=unix:///var/run/docker.sock inspect --format '{{.State.Health.Status}}' "$(compose ps -q api)")"
+ [[ "$api_health" == healthy ]] || { echo 'Compose API healthcheck did not report healthy' >&2; exit 1; }
  export NBASE_TEST_PROJECT_FILE="$work/project-id"
  export NBASE_TEST_HTTP_BASE="http://$(compose port api 8080)"
  python3 - <<'PYHTTP'
